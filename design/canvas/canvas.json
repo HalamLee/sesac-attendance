@@ -1,0 +1,32 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-10-19T02:10:00Z"},
+  "title": "SeSAC 출석 도우미",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Onboarding.dc.html": {"x": 0, "y": 0, "w": 420, "h": 912, "title": "S0 · 아이디 등록"},
+    "Main.dc.html": {"x": 500, "y": 0, "w": 420, "h": 912, "title": "S1 · 스캐너 (인식 완료)"},
+    "ScanFallback.dc.html": {"x": 1000, "y": 0, "w": 420, "h": 912, "title": "S1-b · 숫자가 흐릿할 때"},
+    "Attend.dc.html": {"x": 1500, "y": 0, "w": 420, "h": 912, "title": "S2 · 출석 화면 (자동 입력)"},
+    "Records.dc.html": {"x": 0, "y": 1400, "w": 420, "h": 912, "title": "S4 · 출결 기록"},
+    "RecordEdit.dc.html": {"x": 500, "y": 1400, "w": 420, "h": 912, "title": "S4-b · 기록 수정"},
+    "Settings.dc.html": {"x": 1000, "y": 1400, "w": 420, "h": 912, "title": "S3 · 설정"},
+    "Notifications.dc.html": {"x": 1500, "y": 1400, "w": 420, "h": 912, "title": "알림 · 마감 전 / 설치 만료"}
+  },
+  "order": [
+    "Onboarding.dc.html",
+    "Main.dc.html",
+    "ScanFallback.dc.html",
+    "Attend.dc.html",
+    "Records.dc.html",
+    "RecordEdit.dc.html",
+    "Settings.dc.html",
+    "Notifications.dc.html"
+  ],
+  "notes": {
+    "flowTitle": {"x": 0, "y": -300, "text": "출석 흐름 — 등록 → 스캔 → 자동 입력 → 직접 출석하기", "kind": "title1", "maxW": 1920},
+    "recordTitle": {"x": 0, "y": 1100, "text": "출결 기록 · 설정 · 알림", "kind": "title1", "maxW": 1920}
+  },
+  "designSystems": []
+}

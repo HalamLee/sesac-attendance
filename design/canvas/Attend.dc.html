@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>출석 화면 · 자동 입력</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16683F}a:hover{color:#0E4A2C}
+</style>
+</helmet>
+<div style="width: 420px; height: 912px; box-sizing: border-box; word-break: keep-all; background: #F3F5F4; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 56px 20px 16px 20px; background: #FFFFFF; border-bottom: 1px solid #DCE3DF; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button aria-label="닫기" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DCE3DF; background: #F3F5F4; color: #121A16; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <span style="font-size: 13px; color: #4A5650">오전 출석 · 마감까지 11분</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 600; color: #4A5650">인식한 출석코드</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 600; letter-spacing: 0.24em; line-height: 1.1">1092</span>
+      </div>
+      <span style="font-size: 13px; line-height: 1.45; color: #2C3631; text-align: right">모니터의 숫자와<br>같은지 확인하세요</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; margin: 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3DF; overflow: hidden; display: flex; flex-direction: column">
+    <div style="height: 36px; background: #EEF1EF; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #4A5650">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      sesac.seoul.kr
+    </div>
+    <div style="padding: 28px 22px; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 15px; color: #4A5650">[출석 페이지 · 앱 안 웹 화면]</span>
+        <span style="font-size: 18px; font-weight: 600">출석체크를 위해 아래 내용 기입 후 출석하기를 클릭해주세요.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <label for="w-code" style="font-size: 14px; font-weight: 600">출석인증코드</label>
+          <span style="font-size: 12px; font-weight: 700; color: #7A3D00; background: #FFE3C2; border-radius: 6px; padding: 3px 8px">자동 입력</span>
+        </div>
+        <input id="w-code" value="1092" style="height: 50px; border-radius: 6px; border: 3px solid #E07B12; padding: 0 12px; font-size: 18px; color: #121A16; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <label for="w-id" style="font-size: 14px; font-weight: 600">회원ID</label>
+          <span style="font-size: 12px; font-weight: 700; color: #7A3D00; background: #FFE3C2; border-radius: 6px; padding: 3px 8px">자동 입력</span>
+        </div>
+        <input id="w-id" value="sesac1234" style="height: 50px; border-radius: 6px; border: 3px solid #E07B12; padding: 0 12px; font-size: 18px; color: #121A16; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif">
+      </div>
+      <button style="height: 52px; border-radius: 6px; border: none; background: #4D5A54; color: #FFFFFF; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px; font-weight: 600">출석하기</button>
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16683F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+        <span style="font-size: 13px; line-height: 1.5; color: #2C3631"><span style="display: inline-block">확인했으면 출석하기를 직접 눌러 주세요.</span> <span style="display: inline-block">결과는 출결 기록에 자동으로 남아요.</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 8px 12px 36px 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 64px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+      ID 다시 넣기
+    </button>
+    <button style="height: 64px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+      코드 수정
+    </button>
+    <button style="height: 64px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"></path></svg>
+      다시 스캔
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":912}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

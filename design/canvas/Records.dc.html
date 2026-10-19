@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>출결 기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16683F}a:hover{color:#0E4A2C}
+</style>
+</helmet>
+<div style="width: 420px; height: 912px; box-sizing: border-box; word-break: keep-all; background: #F3F5F4; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; padding: 56px 0 0 0; overflow: hidden">
+
+  <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700">출결 기록</h1>
+      <span style="font-size: 13px; font-weight: 600; color: #7A3D00; background: #FFE3C2; border-radius: 999px; padding: 6px 12px">설치 만료 D-3 · 10/22(목)</span>
+    </div>
+
+    <div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #DCE3DF; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 14px; font-weight: 600; color: #4A5650">오늘 · 10/19(월)</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="border-radius: 14px; background: #DDF0E5; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #2C3631">오전 · 마감 09:00</span>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16683F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span style="font-size: 20px; font-weight: 700; color: #0F4F2F">출석</span>
+          </div>
+          <span style="font-size: 13px; color: #2C3631">08:43 · 자동 기록</span>
+        </div>
+        <div style="border-radius: 14px; background: #FFFFFF; border: 2px dashed #9AA6A0; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #2C3631">오후 · 마감 18:20</span>
+          <div style="display: flex; align-items: center; gap: 6px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5650" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle></svg>
+            <span style="font-size: 20px; font-weight: 700; color: #2C3631">미기록</span>
+          </div>
+          <span style="font-size: 13px; color: #2C3631">18:10에 알려 드릴게요</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <span style="font-size: 17px; font-weight: 700">10월</span>
+      <span style="font-size: 13px; color: #4A5650">출석 6 · 결석 1</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 10px; display: flex; flex-direction: column; background: #FFFFFF; border-top: 1px solid #DCE3DF; flex: 1">
+    <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); padding: 10px 20px; font-size: 12px; color: #4A5650; border-bottom: 1px solid #E7ECE9">
+      <span>날짜</span><span>오전</span><span>오후</span>
+    </div>
+
+    <button style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 60px; padding: 0 20px; border: none; border-bottom: 1px solid #E7ECE9; background: #FFFFFF; text-align: left; font-family: 'IBM Plex Sans KR', sans-serif; color: #121A16">
+      <span style="font-size: 15px; font-weight: 600">10/16 금</span>
+      <span style="font-size: 14px; color: #0F4F2F; font-weight: 600">✓ 08:51</span>
+      <span style="font-size: 14px; color: #0F4F2F; font-weight: 600">✓ 18:12</span>
+    </button>
+    <button style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 60px; padding: 0 20px; border: none; border-bottom: 1px solid #E7ECE9; background: #FFFFFF; text-align: left; font-family: 'IBM Plex Sans KR', sans-serif; color: #121A16">
+      <span style="font-size: 15px; font-weight: 600">10/15 목</span>
+      <span style="font-size: 14px; color: #0F4F2F; font-weight: 600">✓ 08:47</span>
+      <span style="display: inline-flex; align-items: center; gap: 4px; justify-self: start; font-size: 13px; font-weight: 700; color: #8A3B00; background: #FFE6CF; border-radius: 8px; padding: 5px 8px">✕ 결석</span>
+    </button>
+    <button style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 60px; padding: 0 20px; border: none; border-bottom: 1px solid #E7ECE9; background: #FFFFFF; text-align: left; font-family: 'IBM Plex Sans KR', sans-serif; color: #121A16">
+      <span style="font-size: 15px; font-weight: 600">10/14 수</span>
+      <span style="font-size: 14px; color: #0F4F2F; font-weight: 600">✓ 08:58</span>
+      <span style="font-size: 14px; color: #0F4F2F; font-weight: 600">✓ 18:05</span>
+    </button>
+    <span style="padding: 12px 20px; font-size: 12px; color: #4A5650"><span style="display: inline-block">줄을 누르면 수정해요.</span> <span style="display: inline-block">길게 누르면 하루 전체를 제외해요.</span></span>
+  </div>
+
+  <nav aria-label="탭" style="height: 84px; border-top: 1px solid #DCE3DF; background: #FFFFFF; display: flex; padding-bottom: 20px; box-sizing: border-box">
+    <a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #4A5650; text-decoration: none; font-size: 12px; font-weight: 500">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"></path></svg>
+      스캔
+    </a>
+    <a href="Records.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #16683F; text-decoration: none; font-size: 12px; font-weight: 700">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"></path></svg>
+      출결 기록
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":912}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

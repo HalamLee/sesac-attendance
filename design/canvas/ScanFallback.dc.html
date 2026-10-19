@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>숫자가 흐릿할 때</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7FD3A8}a:hover{color:#B5E8CC}
+</style>
+</helmet>
+<div style="width: 420px; height: 912px; box-sizing: border-box; word-break: keep-all; background: #0D1310; color: #F2F5F3; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; padding: 56px 20px 40px 20px; gap: 20px">
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <button aria-label="다시 스캔" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #2B3832; background: #17201C; color: #F2F5F3; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <span style="font-size: 17px; font-weight: 600">출석코드 확인</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB45E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"></path><path d="M12 10v4M12 17.5v.1"></path></svg>
+      <span style="font-size: 22px; font-weight: 700">숫자가 흐릿했어요</span>
+    </div>
+    <span style="font-size: 15px; line-height: 1.55; color: #B8C3BD"><span style="display: inline-block">찍힌 화면을 보고 맞는 숫자를 골라 주세요.</span> <span style="display: inline-block">QR은 인식됐어요.</span></span>
+  </div>
+
+  <div style="border-radius: 18px; background: #26302B; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 12px; color: #A9B5AE">찍힌 코드 영역</span>
+    <div style="height: 130px; border-radius: 10px; background: #A9B8C9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; filter: blur(1.2px)">
+      <span style="font-size: 14px; color: #1A2230; font-weight: 600">출석코드</span>
+      <span style="font-size: 56px; color: #0F141C; font-weight: 700; letter-spacing: 0.04em">1092</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 14px; color: #B8C3BD">이 중에 있나요?</span>
+    <div style="display: flex; gap: 10px">
+      <button style="flex: 1; height: 64px; border-radius: 16px; border: 2px solid #3DDC97; background: #133626; color: #F2F5F3; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; letter-spacing: 0.18em">1092</button>
+      <button style="flex: 1; height: 64px; border-radius: 16px; border: 1px solid #2B3832; background: #17201C; color: #F2F5F3; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; letter-spacing: 0.18em">1<span style="color: #FFB45E; text-decoration: underline">0</span>82</button>
+    </div>
+    <span style="font-size: 13px; color: #A9B5AE">주황 밑줄은 프레임마다 다르게 읽힌 자리예요</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="code" style="font-size: 14px; color: #B8C3BD">직접 입력</label>
+    <div style="display: flex; gap: 10px">
+      <input id="code" inputmode="numeric" value="1092" maxlength="4" style="flex: 1; height: 60px; border-radius: 14px; border: 1px solid #3B4A43; background: #17201C; color: #F2F5F3; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; letter-spacing: 0.4em; text-align: center; box-sizing: border-box">
+    </div>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <button style="height: 60px; border-radius: 18px; border: none; background: #3DDC97; color: #08140E; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 18px; font-weight: 700">1092로 출석 페이지 열기</button>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 48px; border-radius: 14px; border: 1px solid #2B3832; background: transparent; color: #F2F5F3; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 14px; font-weight: 500">다시 찍기</button>
+      <button style="flex: 1; height: 48px; border-radius: 14px; border: 1px solid #2B3832; background: transparent; color: #F2F5F3; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 14px; font-weight: 500">코드 없이 열기</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":912}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

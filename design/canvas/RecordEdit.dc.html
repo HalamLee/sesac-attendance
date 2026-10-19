@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>기록 수정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16683F}a:hover{color:#0E4A2C}
+</style>
+</helmet>
+<div style="width: 420px; height: 912px; box-sizing: border-box; word-break: keep-all; background: #2E3632; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; justify-content: flex-end">
+
+  <div style="background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 20px 40px 20px; display: flex; flex-direction: column; gap: 20px">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #C9D1CD"></div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #4A5650">10/15(목) · 오후 · 마감 18:20</span>
+        <span style="font-size: 22px; font-weight: 700">기록 수정</span>
+      </div>
+      <button aria-label="닫기" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #EEF1EF; color: #121A16; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend style="font-size: 14px; font-weight: 600; color: #2C3631; padding: 0; margin-bottom: 10px">상태</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button style="height: 56px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #0F4F2F; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; font-weight: 600">✓ 출석</button>
+        <button style="height: 56px; border-radius: 14px; border: 2px solid #8A3B00; background: #FFE6CF; color: #8A3B00; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; font-weight: 700">✕ 결석</button>
+        <button style="height: 56px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #2C3631; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; font-weight: 600">○ 미기록</button>
+        <button style="height: 56px; border-radius: 14px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #4A5650; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; font-weight: 600">— 제외</button>
+      </div>
+      <span style="font-size: 13px; line-height: 1.5; color: #4A5650"><span style="display: inline-block">제외는 휴강·공휴일처럼 출석할 필요가 없는 날이에요.</span> <span style="display: inline-block">결석·제외로 표시하면 알림이 울리지 않아요.</span></span>
+    </fieldset>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="memo" style="font-size: 14px; font-weight: 600; color: #2C3631">메모</label>
+      <textarea id="memo" rows="2" style="border-radius: 14px; border: 1px solid #C9D1CD; padding: 12px 14px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; color: #121A16; resize: none; box-sizing: border-box">병원 진료로 조퇴</textarea>
+    </div>
+
+    <button style="height: 58px; border-radius: 16px; border: none; background: #16683F; color: #FFFFFF; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px; font-weight: 700">저장</button>
+    <span style="text-align: center; font-size: 13px; color: #4A5650">직접 바꾼 기록에는 ‘수동’ 표시가 붙어요</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":912}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

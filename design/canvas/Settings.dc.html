@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설정</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16683F}a:hover{color:#0E4A2C}
+</style>
+</helmet>
+<div style="width: 420px; height: 912px; box-sizing: border-box; word-break: keep-all; background: #F3F5F4; color: #121A16; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; padding: 56px 20px 32px 20px; gap: 18px; overflow: hidden">
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <button aria-label="뒤로" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DCE3DF; background: #FFFFFF; color: #121A16; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700">설정</h1>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: #4A5650">회원 아이디</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3DF; display: flex; flex-direction: column">
+      <div style="min-height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E7ECE9">
+        <span style="font-size: 17px; font-weight: 600">sesac1234</span>
+        <button style="height: 44px; padding: 0 12px; border: none; background: transparent; color: #16683F; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 600">수정</button>
+      </div>
+      <button style="min-height: 52px; padding: 0 16px; border: none; background: transparent; text-align: left; color: #A12A1E; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 500">아이디 삭제</button>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: #4A5650">출석 알림 · 기록이 없을 때만 울려요</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3DF; display: flex; flex-direction: column">
+      <div style="min-height: 60px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E7ECE9">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <label for="am" style="font-size: 16px; font-weight: 600">오전 알림</label>
+          <span style="font-size: 13px; color: #4A5650">마감 09:00</span>
+        </div>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 600; background: #EEF1EF; border-radius: 8px; padding: 6px 10px">08:50</span>
+        <input id="am" type="checkbox" checked style="width: 26px; height: 26px; accent-color: #16683F; margin: 0">
+      </div>
+      <div style="min-height: 60px; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <label for="pm" style="font-size: 16px; font-weight: 600">오후 알림</label>
+          <span style="font-size: 13px; color: #4A5650">마감 18:20</span>
+        </div>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 600; background: #EEF1EF; border-radius: 8px; padding: 6px 10px">18:10</span>
+        <input id="pm" type="checkbox" checked style="width: 26px; height: 26px; accent-color: #16683F; margin: 0">
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: #4A5650">수강 기간 · 이 기간의 평일에만 알림</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3DF; min-height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 16px; font-weight: 600">10/14(수) ~ 12/22(화)</span>
+      <button style="height: 44px; padding: 0 12px; border: none; background: transparent; color: #16683F; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 600">변경</button>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0 0 0 4px; font-size: 13px; font-weight: 600; color: #4A5650">앱 설치</h2>
+    <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3DF; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 16px; font-weight: 600">만료 10/22(목)</span>
+        <span style="font-size: 13px; font-weight: 700; color: #7A3D00; background: #FFE3C2; border-radius: 999px; padding: 4px 10px">D-3</span>
+      </div>
+      <span style="font-size: 13px; line-height: 1.5; color: #4A5650"><span style="display: inline-block">만료 전날 20:00, 당일 08:00에 알려 드려요.</span> <span style="display: inline-block">Mac에서 Xcode ▶를 한 번 누르면 7일 연장되고, 기록은 그대로 남아요.</span></span>
+    </div>
+  </section>
+
+  <div style="margin-top: auto; border-radius: 14px; background: #E4EBE7; padding: 14px 16px; font-size: 13px; line-height: 1.55; color: #2C3631"><span style="display: inline-block">이 앱은 출석하기를 대신 누르지 않고, 새싹 서버에 따로 요청을 보내지 않아요.</span> <span style="display: inline-block">기록은 이 iPhone에만 저장돼요.</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":912}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
