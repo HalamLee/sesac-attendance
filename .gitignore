@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Xcode (프로젝트 파일은 project.yml에서 XcodeGen으로 생성)
+SesacAttend.xcodeproj/
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+
+# 로컬 도구 상태
+.bkit/

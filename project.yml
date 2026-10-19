@@ -1,0 +1,71 @@
+name: SesacAttend
+options:
+  bundleIdPrefix: com.lami
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    # 개인 팀 (sandoll99@naver.com, 무료 Apple ID → 7일마다 재설치)
+    DEVELOPMENT_TEAM: 8Q4KR7LYAK
+targets:
+  SesacAttend:
+    type: application
+    platform: iOS
+    sources:
+      - SesacAttend
+    info:
+      path: SesacAttend/Info.plist
+      properties:
+        CFBundleDisplayName: 새싹 출석
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: QR과 출석코드를 읽는 데만 써요.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lami.sesacattend
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+  SesacAttendTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SesacAttendTests
+      - path: tests/fixtures
+        buildPhase: resources
+    dependencies:
+      - target: SesacAttend
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.lami.sesacattend.tests
+  SesacAttendUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SesacAttendUITests
+    dependencies:
+      - target: SesacAttend
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.lami.sesacattend.uitests
+        TEST_TARGET_NAME: SesacAttend
+schemes:
+  SesacAttend:
+    build:
+      targets:
+        SesacAttend: all
+        SesacAttendTests: [test]
+        SesacAttendUITests: [test]
+    test:
+      targets:
+        - SesacAttendTests
+        - SesacAttendUITests
