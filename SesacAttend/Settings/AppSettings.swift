@@ -2,9 +2,9 @@ import Foundation
 
 /// 알림·마감·수강 기간 설정 (UserDefaults에 JSON으로 저장)
 struct AppSettings: Codable, Equatable {
-    var morningDeadline = ClockTime(hour: 9, minute: 0)
+    var morningDeadline = ClockTime(hour: 10, minute: 0)
     var eveningDeadline = ClockTime(hour: 18, minute: 20)
-    var morningReminder = ClockTime(hour: 8, minute: 50)
+    var morningReminder = ClockTime(hour: 9, minute: 50)
     var eveningReminder = ClockTime(hour: 18, minute: 10)
     var morningReminderOn = true
     var eveningReminderOn = true
