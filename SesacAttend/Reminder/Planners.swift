@@ -78,10 +78,20 @@ enum ProvisioningInfo {
         return plist?["ExpirationDate"] as? Date
     }
 
-    /// 시뮬레이터 등 서명 파일이 없으면 nil
+    /// 서명 파일이 없으면 nil (시뮬레이터 DEBUG에서는 화면 확인용으로 7일 뒤 샘플 값)
     static var appExpiration: Date? {
         guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
-              let data = try? Data(contentsOf: url) else { return nil }
+              let data = try? Data(contentsOf: url) else {
+            #if DEBUG && targetEnvironment(simulator)
+            return simulatorSampleExpiration
+            #else
+            return nil
+            #endif
+        }
         return expirationDate(fromProvisionData: data)
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    private static let simulatorSampleExpiration = Date.now.addingTimeInterval(7 * 24 * 3600)
+    #endif
 }

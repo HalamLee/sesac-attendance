@@ -28,6 +28,12 @@ struct RecordsView: View {
                         todayCard(today: today, now: now, map: map)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
+                    } header: {
+                        // 칸 안에 두면 모서리 둥글게 자르기에 배지 끝이 잘려서 머리말에 둔다
+                        expiryBadge(now: now)
+                            .textCase(nil)
+                            // 카드 왼쪽 끝에 맞추려고 머리말 기본 여백을 없앤다
+                            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
                     }
                     Section {
                         ForEach(pastDays(today: today, map: map), id: \.self) { day in
@@ -58,7 +64,6 @@ struct RecordsView: View {
             .background(Palette.ground)
             .navigationTitle("출결 기록")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { expiryBadge }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { addingHoliday = true } label: { Label("쉬는 날 추가", systemImage: "calendar.badge.minus") }
                 }
@@ -70,15 +75,17 @@ struct RecordsView: View {
 
     // MARK: 조각
 
+    /// 설치(무료 서명) 만료 배지: 하루 전부터 진한 주황, 당일은 빨강
     @ViewBuilder
-    private var expiryBadge: some View {
+    private func expiryBadge(now: Date) -> some View {
         if let exp = ProvisioningInfo.appExpiration {
-            let d = ExpiryPlanner.daysLeft(expiry: exp, now: .now)
-            Text("설치 만료 D-\(max(d, 0)) · \(SeoulClock.formatter("M/d(E)").string(from: exp))")
+            let d = ExpiryPlanner.daysLeft(expiry: exp, now: now)
+            Text("설치 만료 D-\(max(d, 0)) · \(SeoulClock.formatter("M/d(E) HH:mm").string(from: exp))")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(d <= 0 ? .white : Palette.badgeText)
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(d <= 0 ? Palette.danger : (d <= 1 ? Color(hex: 0xFFC48A) : Palette.badgeBG), in: Capsule())
+                .fixedSize()
         }
     }
 
