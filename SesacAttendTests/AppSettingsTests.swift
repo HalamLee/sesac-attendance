@@ -1,0 +1,50 @@
+import XCTest
+@testable import SesacAttend
+
+final class AppSettingsMigrationTests: XCTestCase {
+    private var defaults: UserDefaults!
+    private let suite = "AppSettingsMigrationTests"
+
+    override func setUp() {
+        defaults = UserDefaults(suiteName: suite)
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    private func saveOldSettings() {
+        var old = AppSettings()
+        old.morningDeadline = ClockTime(hour: 10, minute: 0)
+        old.morningReminder = ClockTime(hour: 9, minute: 50)
+        old.eveningDeadline = ClockTime(hour: 18, minute: 20)
+        old.eveningReminder = ClockTime(hour: 17, minute: 50)
+        old.eveningReminderOn = false
+        old.courseEnd = "2026-12-31"
+        old.save(defaults)
+    }
+
+    func test_저장된_옛_시간은_새_시간으로_덮어쓰고_나머지는_유지() {
+        saveOldSettings()
+        let s = AppSettings.load(defaults)
+        XCTAssertEqual(s.morningDeadline, ClockTime(hour: 9, minute: 15))
+        XCTAssertEqual(s.morningReminder, ClockTime(hour: 9, minute: 0))
+        XCTAssertEqual(s.eveningDeadline, ClockTime(hour: 14, minute: 15))
+        XCTAssertEqual(s.eveningReminder, ClockTime(hour: 14, minute: 0))
+        XCTAssertFalse(s.eveningReminderOn)
+        XCTAssertEqual(s.courseEnd, "2026-12-31")
+    }
+
+    func test_한_번만_적용되고_이후_설정_변경은_유지() {
+        saveOldSettings()
+        var s = AppSettings.load(defaults)
+        s.morningDeadline = ClockTime(hour: 9, minute: 30)
+        s.save(defaults)
+        XCTAssertEqual(AppSettings.load(defaults).morningDeadline, ClockTime(hour: 9, minute: 30))
+    }
+
+    func test_저장값이_없으면_기본값() {
+        XCTAssertEqual(AppSettings.load(defaults), AppSettings())
+    }
+}

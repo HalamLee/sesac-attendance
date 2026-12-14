@@ -8,9 +8,9 @@ final class ReminderPlannerTests: XCTestCase {
         let plan = ReminderPlanner.plan(now: seoul(2026, 10, 19, 7, 0), settings: settings, states: [:])
         XCTAssertEqual(plan.count, 20) // 10/19~11/1 중 평일 10일
         XCTAssertFalse(plan.contains { $0.id.contains("2026-10-24") || $0.id.contains("2026-10-25") })
-        XCTAssertEqual(plan.first?.fireDate, seoul(2026, 10, 19, 9, 50))
+        XCTAssertEqual(plan.first?.fireDate, seoul(2026, 10, 19, 9, 0))
         XCTAssertEqual(plan.first?.title, "오전 출석 아직 안 했어요")
-        XCTAssertEqual(plan.first?.body, "마감 10:00까지 10분 남았어요.")
+        XCTAssertEqual(plan.first?.body, "마감 09:15까지 15분 남았어요.")
         XCTAssertEqual(plan.first?.userInfo, ["dayKey": "2026-10-19", "slot": "morning"])
     }
 
